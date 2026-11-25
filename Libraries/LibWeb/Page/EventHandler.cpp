@@ -1742,7 +1742,10 @@ static bool produces_character_value(u32 code_point)
     // A subset of the General Category values that are defined for each Unicode code point. This subset contains all
     // the Letter (Ll, Lm, Lo, Lt, Lu), Number (Nd, Nl, No), Punctuation (Pc, Pd, Pe, Pf, Pi, Po, Ps) and Symbol (Sc,
     // Sk, Sm, So) category values.
+    // INTEROP: Other engines also fire keypress for space separators (Zs), and pages such as Google Docs insert
+    //          the space on keypress.
     return Unicode::code_point_has_letter_general_category(code_point)
+        || Unicode::code_point_has_space_separator_general_category(code_point)
         || Unicode::code_point_has_number_general_category(code_point)
         || Unicode::code_point_has_punctuation_general_category(code_point)
         || Unicode::code_point_has_symbol_general_category(code_point);
